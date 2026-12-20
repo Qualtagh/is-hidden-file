@@ -14,7 +14,7 @@ wstring u16stringToWstring(u16string const &str)
 	return wstr;
 }
 
-void throwIfNotSuccess(napi_env env, napi_status status, char *msg)
+void throwIfNotSuccess(napi_env env, napi_status status, const char *msg)
 {
 	if (status != napi_ok)
 	{
@@ -65,6 +65,7 @@ napi_value Init(napi_env env, napi_value exports){
 
 	throwIfNotSuccess(env, napi_set_named_property(env, exports, "isHiddenFile", fn), "Unable to populate exports");
 
+	return exports;
 }
 
 NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)
